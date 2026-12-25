@@ -5,11 +5,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-25
+
 ### Added
 - **Typing hint** (optional, off by default). Pause after two or more words typed on the wrong keyboard and the
   corrected text appears next to them: click it to use it, or press Esc to dismiss it. Nothing changes by itself.
-  It works in text boxes and rich editors and never reads password, one-time-code or card fields. Turn it on in
-  Settings; it needs the same optional site access as the selection button.
+  It works in text boxes and rich editors, and skips password fields and fields a site marks as one-time codes or
+  card details. Turn it on in Settings; it needs the same optional site access as the selection button.
 
 ## [1.3.1] - 2026-12-25
 

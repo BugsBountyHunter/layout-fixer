@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-25
+
 ### Fixed
 - After fixing a text box with nothing selected, typing on no longer erases the fixed text: the cursor now stays
   right after it.

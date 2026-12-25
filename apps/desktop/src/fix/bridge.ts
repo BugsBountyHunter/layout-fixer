@@ -3,13 +3,7 @@ import { invoke } from '@tauri-apps/api/core'
 
 /** Error codes from the Rust side (`FixError`). */
 export type FixErrorCode =
-  | 'accessibility-denied'
-  | 'secure-input'
-  | 'elevated-app'
-  | 'wayland'
-  | 'gnome-extension'
-  | 'unsupported'
-  | 'system'
+  'accessibility-denied' | 'secure-input' | 'elevated-app' | 'wayland' | 'gnome-extension' | 'unsupported' | 'system'
 
 /** What `switch_layout` did (`LayoutSwitch` in Rust). */
 export type LayoutSwitch = 'switched' | 'already-active' | 'not-installed'

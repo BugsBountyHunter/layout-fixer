@@ -10,7 +10,8 @@ on:
       - apps/landing/**
       - packages/core/**
       - packages/ui/**
-      - package-lock.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
       - .github/workflows/deploy-landing.yml
   workflow_dispatch:
 
@@ -36,14 +37,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @layout-fixer/extension exec playwright install --with-deps chromium
       # Lint, typecheck, unit tests, the production build and the e2e tests against it; nothing ships if one fails.
-      - run: npm run check:landing
+      - run: pnpm run check:landing
       - name: Configure SSH
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -58,7 +60,7 @@ jobs:
           printf 'Host deploy-target\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' \
             "$DEPLOY_HOSTNAME" "$DEPLOY_USER" > ~/.ssh/config
       - name: Deploy
-        run: npm run deploy -w @layout-fixer/landing
+        run: pnpm --filter @layout-fixer/landing run deploy
         env:
           DEPLOY_HOST: deploy-target
           SKIP_BUILD: '1'

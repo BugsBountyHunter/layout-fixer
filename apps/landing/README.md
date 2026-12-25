@@ -11,12 +11,12 @@ come from `@layout-fixer/ui`, so the site never drifts from the extension.
 Run from the repository root:
 
 ```bash
-npm install
-npm run landing:dev      # http://localhost:3000
-npm run check:landing    # lint, typecheck, unit tests, build, Playwright smoke tests
+pnpm install
+pnpm run landing:dev      # http://localhost:3000
+pnpm run check:landing    # lint, typecheck, unit tests, build, Playwright smoke tests
 ```
 
-The first end-to-end run needs the browser: `npx playwright install chromium`.
+The first end-to-end run needs the browser: `pnpm --filter @layout-fixer/extension exec playwright install chromium`.
 
 This workspace keeps its own ESLint (`eslint-config-next`) and TypeScript 6: Next's type check needs the
 TypeScript JS API, which TypeScript 7 doesn't have. Biome formats it like the rest of the repo.
@@ -49,5 +49,5 @@ proxy. It needs these secrets in the `landing-production` environment:
 To deploy by hand from your machine (uses your `myserver-saber` SSH alias):
 
 ```bash
-SITE_URL=https://layoutfixer.dev npm run deploy -w @layout-fixer/landing
+SITE_URL=https://layoutfixer.dev pnpm --filter @layout-fixer/landing run deploy
 ```

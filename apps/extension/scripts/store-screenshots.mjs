@@ -1,11 +1,11 @@
 // Renders Chrome Web Store images from the real extension (dist/e2e build):
 // five 1280×800 screenshots, the 440×280 promo tile and the 1400×560 marquee.
 //
-//   npm run build:e2e && node scripts/store-screenshots.mjs --locale en
+//   pnpm run build:e2e && node scripts/store-screenshots.mjs --locale en
 //
 // The extension UI follows the browser language and Chromium on macOS ignores --lang, so the
 // published images are rendered on Linux, which also shows Windows-style shortcut labels:
-//   npm run store:screenshots   (Docker; renders en and ar)
+//   pnpm run store:screenshots   (Docker; renders en and ar)
 import { mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'

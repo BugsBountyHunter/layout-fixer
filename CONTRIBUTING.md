@@ -4,17 +4,19 @@ Thanks for helping improve Layout Fixer!
 
 ## Getting started
 
+You need Node.js (the version in `.nvmrc`) and [pnpm](https://pnpm.io/installation).
+
 ```bash
-npm install
-npx playwright install chromium   # once, for end-to-end tests
-npm run dev                       # load apps/extension/dist/chrome as an unpacked extension
+pnpm install
+pnpm --filter @layout-fixer/extension exec playwright install chromium   # once, for end-to-end tests
+pnpm run dev                       # load apps/extension/dist/chrome as an unpacked extension
 ```
 
-Manual testing: `npm run playground` and follow [docs/testing/manual-checklist.md](docs/testing/manual-checklist.md).
+Manual testing: `pnpm run playground` and follow [docs/testing/manual-checklist.md](docs/testing/manual-checklist.md).
 
 ## Before opening a pull request
 
-- Run `npm run lint:fix`, then `npm run check` — lint and format, typecheck, unit tests with coverage thresholds, both builds, Firefox lint
+- Run `pnpm run lint:fix`, then `pnpm run check` — lint and format, typecheck, unit tests with coverage thresholds, both builds, Firefox lint
   and end-to-end tests must all pass.
 - Write the failing test first, then the fix or feature.
 - Keep it cross-platform: Chromium browsers and Firefox (desktop and Android), Windows, macOS,

@@ -4,7 +4,7 @@
 
 ## Test plan
 
-- [ ] `npm run check` passes
+- [ ] `pnpm run check` passes
 - [ ] A failing test was written first (bug fixes include a regression test)
 - [ ] Checked manually in Chromium (and Firefox if the change touches browser APIs)
 

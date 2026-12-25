@@ -9,12 +9,12 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:e2e",
     "deploy": "deploy/deploy.sh"
   },
   "dependencies": {
-    "@layout-fixer/core": "*",
-    "@layout-fixer/ui": "*",
+    "@layout-fixer/core": "workspace:*",
+    "@layout-fixer/ui": "workspace:*",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -31,7 +31,7 @@
     "eslint-config-next": "^16.5.3",
     "happy-dom": "^21.0.4",
     "serve": "^14.2.8",
-    "typescript": "^7.1.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

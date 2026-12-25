@@ -4,8 +4,8 @@
   "version": "1.7.0",
   "identifier": "io.github.bugsbountyhunter.layoutfixer",
   "build": {
-    "beforeDevCommand": "npm run dev:web",
-    "beforeBuildCommand": "npm run build:web",
+    "beforeDevCommand": "pnpm run dev:web",
+    "beforeBuildCommand": "pnpm run build:web",
     "devUrl": "http://localhost:1420",
     "frontendDist": "../dist"
   },

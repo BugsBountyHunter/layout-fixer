@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [".nvmrc"],
+  "tasks": {
+    // core and ui ship TypeScript source, so there is no build to depend on. This empty task puts their files in the
+    // cache key of everything that imports them.
+    "transit": { "dependsOn": ["^transit"] },
+    "lint": { "dependsOn": ["transit"] },
+    "typecheck": { "dependsOn": ["transit"] },
+    "test": { "dependsOn": ["transit"] },
+    "test:coverage": { "dependsOn": ["transit"], "outputs": ["coverage/**"] },
+    "build:chrome": { "dependsOn": ["transit"], "outputs": ["dist/chrome/**"] },
+    "build:firefox": { "dependsOn": ["transit"], "outputs": ["dist/firefox/**"] },
+    "lint:firefox": { "dependsOn": ["build:firefox"] },
+    "build:web": { "dependsOn": ["transit"], "outputs": ["dist/**"] },
+    // typecheck reads .next/types, which the build rewrites.
+    "@layout-fixer/landing#build": {
+      "dependsOn": ["transit", "typecheck"],
+      "env": ["VERCEL_PROJECT_PRODUCTION_URL"],
+      "outputs": ["out/**", ".next/**", "!.next/cache/**"]
+    },
+    // Browser tests run after the other checks: sharing the CPU with them makes timings flaky.
+    "@layout-fixer/extension#test:e2e": {
+      "dependsOn": ["transit", "typecheck", "test:coverage", "build:chrome", "lint:firefox"],
+      "env": ["CI"],
+      "outputs": ["dist/e2e/**"]
+    },
+    "@layout-fixer/landing#test:e2e": { "dependsOn": ["build", "lint", "test"], "env": ["CI"] }
+  }
+}

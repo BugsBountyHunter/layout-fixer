@@ -129,13 +129,13 @@ describe('fixActiveElement — <input> and <textarea>', () => {
 })
 
 describe('fixActiveElement — nothing selected in a field', () => {
-  it('fixes only the mistyped words before the caret and selects the result', async () => {
+  it('fixes only the mistyped words before the caret and leaves the caret after them', async () => {
     const input = mount<HTMLInputElement>('<input value="hgsghl meeting at 5 hgsghl ugd;l">')
     input.setSelectionRange(31, 31)
 
     await expect(fixActiveElement()).resolves.toEqual({ status: 'replaced', language: 'ar' })
     expect(input.value).toBe('hgsghl meeting at 5 السلام عليكم')
-    expect([input.selectionStart, input.selectionEnd]).toEqual([20, 32])
+    expect([input.selectionStart, input.selectionEnd]).toEqual([32, 32])
   })
 
   it('takes the whole word when the caret is inside it', async () => {

@@ -16,13 +16,13 @@
     "dev": "pnpm --filter @layout-fixer/extension run dev",
     "dev:firefox": "pnpm --filter @layout-fixer/extension run dev:firefox",
     "build": "pnpm --filter @layout-fixer/extension run build",
-    "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm -r run test",
-    "test:coverage": "pnpm -r --if-present run test:coverage",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
     "test:e2e": "pnpm --filter @layout-fixer/extension run test:e2e",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "check": "pnpm run lint && pnpm --filter @layout-fixer/core --filter @layout-fixer/ui run typecheck && pnpm --filter @layout-fixer/core --filter @layout-fixer/ui run test:coverage && pnpm --filter @layout-fixer/extension run check",
+    "check": "pnpm run lint && turbo run typecheck test:coverage build:chrome build:firefox lint:firefox test:e2e --filter=@layout-fixer/extension...",
     "package:chrome": "pnpm --filter @layout-fixer/extension run package:chrome",
     "package:firefox": "pnpm --filter @layout-fixer/extension run package:firefox",
     "playground": "pnpm --filter @layout-fixer/extension run playground",
@@ -30,11 +30,12 @@
     "icons": "pnpm --filter @layout-fixer/extension run icons",
     "desktop:dev": "pnpm --filter @layout-fixer/desktop run dev",
     "desktop:build": "pnpm --filter @layout-fixer/desktop run build",
-    "check:desktop": "pnpm --filter @layout-fixer/desktop run typecheck && pnpm --filter @layout-fixer/desktop run test:coverage && pnpm --filter @layout-fixer/desktop run build:web",
+    "check:desktop": "turbo run typecheck test:coverage build:web --filter=@layout-fixer/desktop",
     "landing:dev": "pnpm --filter @layout-fixer/landing run dev",
-    "check:landing": "pnpm --filter @layout-fixer/landing run check"
+    "check:landing": "turbo run lint typecheck test build test:e2e --filter=@layout-fixer/landing"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15"
+    "@biomejs/biome": "2.5.15",
+    "turbo": "2.11.17"
   }
 }

@@ -9,7 +9,6 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:e2e",
     "deploy": "deploy/deploy.sh"
   },
   "dependencies": {

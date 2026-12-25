@@ -28,7 +28,6 @@
     "package:chrome": "web-ext build --source-dir dist/chrome --artifacts-dir artifacts --filename layout-fixer-chrome-{version}.zip --overwrite-dest",
     "package:firefox": "web-ext build --source-dir dist/firefox --artifacts-dir artifacts --filename layout-fixer-firefox-{version}.zip --overwrite-dest",
     "icons": "python3 scripts/generate-icons.py",
-    "check": "pnpm run build && pnpm run test:coverage && pnpm run lint:firefox && pnpm run test:e2e",
     "playground": "vite playground --port 4321 --open",
     "store:screenshots": "pnpm run build:e2e && docker run --rm --ipc=host -v \"$PWD/../..\":/work -w /work/apps/extension mcr.microsoft.com/playwright:v1.63.0-noble sh -c 'fc-list :lang=ar | grep -q . || (apt-get update -qq && apt-get install -y -qq fonts-noto-core >/dev/null); for l in en ar; do node scripts/store-screenshots.mjs --locale $l; done'"
   },

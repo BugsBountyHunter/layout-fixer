@@ -12,6 +12,9 @@ pnpm --filter @layout-fixer/extension exec playwright install chromium   # once,
 pnpm run dev                       # load apps/extension/dist/chrome as an unpacked extension
 ```
 
+The checks run through Turborepo, which sends anonymous usage data to Vercel by default. CI turns that off; to do the same on
+your machine, run `pnpm exec turbo telemetry disable`.
+
 Manual testing: `pnpm run playground` and follow [docs/testing/manual-checklist.md](docs/testing/manual-checklist.md).
 
 ## Before opening a pull request

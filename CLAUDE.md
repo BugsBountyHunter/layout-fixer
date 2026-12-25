@@ -197,7 +197,7 @@ pnpm run test:coverage   # with thresholds (lines/functions/statements 90%, bran
 pnpm run test:e2e        # builds dist/e2e and runs Playwright in real Chromium
 pnpm run lint:firefox    # web-ext lint (AMO validation)
 pnpm run lint            # Biome: lint + format check (pnpm run lint:fix to apply)
-pnpm run check           # everything above — run before every commit
+pnpm run check           # everything above — run before every commit (Turborepo skips tasks whose inputs did not change; add --force to rerun all)
 pnpm run store:screenshots  # store images (en + ar) rendered on Linux via Docker
 pnpm run playground      # local test page (http://localhost:4321) for docs/testing/manual-checklist.md
 pnpm run package:chrome  # zip for Chrome Web Store / Edge Add-ons

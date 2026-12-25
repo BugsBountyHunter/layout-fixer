@@ -52,6 +52,7 @@ async function deliverWithoutEditing(text: string): Promise<FixResult> {
 }
 
 async function fixTextField(field: TextField, conversion: Conversion): Promise<FixResult> {
+  const hadSelection = field.selectionStart !== field.selectionEnd
   const [from, to] = fieldRange(field, conversion)
   const original = field.value.slice(from, to)
   if (!original) return { status: 'empty' }
@@ -64,7 +65,9 @@ async function fixTextField(field: TextField, conversion: Conversion): Promise<F
     field.setRangeText(text, from, to)
     field.dispatchEvent(new Event('input', { bubbles: true }))
   }
-  field.setSelectionRange(from, from + text.length)
+  // Selecting text the user hadn't selected would make their next keystroke erase it.
+  const end = from + text.length
+  field.setSelectionRange(hadSelection ? from : end, end)
   return { status: 'replaced', language }
 }
 

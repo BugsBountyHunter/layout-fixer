@@ -84,6 +84,21 @@ test.describe('fixing text on a web page', () => {
     await expect(field).toHaveValue('meeting at 5 hgsghl ugd;l')
   })
 
+  for (const html of ['<input id="field">', '<textarea id="field"></textarea>']) {
+    test(`typing after a fix keeps the fixed text in ${html}`, async ({ openFixture, fixLayout }) => {
+      const page = await openFixture(html)
+      const field = page.locator('#field')
+      await field.focus()
+      await page.keyboard.type('hgsghl')
+
+      await fixLayout()
+      await expect(field).toHaveValue('السلام')
+
+      await page.keyboard.type(' ok')
+      await expect(field).toHaveValue('السلام ok')
+    })
+  }
+
   test('fixes the mistyped words before the caret in an input', async ({ openFixture, fixLayout }) => {
     const page = await openFixture('<input id="field" value="hgsghl meeting at 5 hgsghl">')
     const field = page.locator('#field')

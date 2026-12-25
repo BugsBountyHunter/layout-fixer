@@ -7,40 +7,35 @@
     "url": "https://github.com/BugsBountyHunter/layout-fixer.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
+  "packageManager": "pnpm@12.30.1",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "packages/core",
-    "packages/ui",
-    "apps/extension",
-    "apps/desktop",
-    "apps/landing"
-  ],
   "scripts": {
-    "dev": "npm run dev -w @layout-fixer/extension",
-    "dev:firefox": "npm run dev:firefox -w @layout-fixer/extension",
-    "build": "npm run build -w @layout-fixer/extension",
-    "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces",
-    "test:coverage": "npm run test:coverage --workspaces --if-present",
-    "test:e2e": "npm run test:e2e -w @layout-fixer/extension",
+    "dev": "pnpm --filter @layout-fixer/extension run dev",
+    "dev:firefox": "pnpm --filter @layout-fixer/extension run dev:firefox",
+    "build": "pnpm --filter @layout-fixer/extension run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "test:e2e": "pnpm --filter @layout-fixer/extension run test:e2e",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "check": "npm run lint && npm run typecheck -w @layout-fixer/core -w @layout-fixer/ui && npm run test:coverage -w @layout-fixer/core -w @layout-fixer/ui && npm run check -w @layout-fixer/extension",
-    "package:chrome": "npm run package:chrome -w @layout-fixer/extension",
-    "package:firefox": "npm run package:firefox -w @layout-fixer/extension",
-    "playground": "npm run playground -w @layout-fixer/extension",
-    "store:screenshots": "npm run store:screenshots -w @layout-fixer/extension",
-    "icons": "npm run icons -w @layout-fixer/extension",
-    "desktop:dev": "npm run dev -w @layout-fixer/desktop",
-    "desktop:build": "npm run build -w @layout-fixer/desktop",
-    "check:desktop": "npm run typecheck -w @layout-fixer/desktop && npm run test:coverage -w @layout-fixer/desktop && npm run build:web -w @layout-fixer/desktop",
-    "landing:dev": "npm run dev -w @layout-fixer/landing",
-    "check:landing": "npm run check -w @layout-fixer/landing"
+    "check": "pnpm run lint && turbo run typecheck test:coverage build:chrome build:firefox lint:firefox test:e2e --filter=@layout-fixer/extension...",
+    "package:chrome": "pnpm --filter @layout-fixer/extension run package:chrome",
+    "package:firefox": "pnpm --filter @layout-fixer/extension run package:firefox",
+    "playground": "pnpm --filter @layout-fixer/extension run playground",
+    "store:screenshots": "pnpm --filter @layout-fixer/extension run store:screenshots",
+    "icons": "pnpm --filter @layout-fixer/extension run icons",
+    "desktop:dev": "pnpm --filter @layout-fixer/desktop run dev",
+    "desktop:build": "pnpm --filter @layout-fixer/desktop run build",
+    "check:desktop": "turbo run typecheck test:coverage build:web --filter=@layout-fixer/desktop",
+    "landing:dev": "pnpm --filter @layout-fixer/landing run dev",
+    "check:landing": "turbo run lint typecheck test build test:e2e --filter=@layout-fixer/landing"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15"
+    "@biomejs/biome": "2.5.15",
+    "turbo": "2.11.17"
   }
 }

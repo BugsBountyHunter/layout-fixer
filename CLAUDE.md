@@ -111,7 +111,7 @@ extra languages/layouts, Safari.
   common short words); unsure words follow their same-script neighbours. If no word is mistyped, `fix()` converts
   everything, as before. `fix().direction` is where most converted letters went — the language to switch the
   keyboard to. `model.ts` is **generated** from FrequencyWords (CC BY-SA 4.0, see `NOTICE`) by
-  `npm run model -w @layout-fixer/core`; never edit it by hand. `accuracy.test.ts` holds the detector to ≥ 95 %
+  `pnpm --filter @layout-fixer/core run model`; never edit it by hand. `accuracy.test.ts` holds the detector to ≥ 95 %
   caught and ≤ 1 % false alarms on held-out words for both Arabic layouts — re-run it after any change to the
   margins, the edge punctuation rules or the model.
 - **Layouts:** `en-us`, `ar-pc` (Windows 101 = macOS Arabic-PC = Linux XKB), `ar-mac` (macOS default
@@ -149,7 +149,7 @@ extra languages/layouts, Safari.
 
 ## 6. Project structure & commands
 
-An npm workspaces monorepo. Extension paths in this file (`src/`, `e2e/`, `public/`, `build/`)
+A pnpm workspaces monorepo ([install pnpm](https://pnpm.io/installation); the version is pinned in `package.json`). Extension paths in this file (`src/`, `e2e/`, `public/`, `build/`)
 are relative to `apps/extension/`. Apps import the core by subpath (`@layout-fixer/core/converter`,
 `/languages`, `/layouts`, `/links` — the public URLs every About/Support section uses); it ships TypeScript source that each app's bundler compiles. The core
 must stay free of DOM and browser APIs so every app (extension, and the planned desktop app) can use it.
@@ -194,27 +194,27 @@ layout-fixer/
 
 ```bash
 # From the repository root:
-npm run dev             # Chromium dev build with HMR → load apps/extension/dist/chrome unpacked
-npm run dev:firefox     # Firefox dev build → about:debugging → Load Temporary Add-on → dist/firefox/manifest.json
-npm run build           # typecheck + dist/chrome + dist/firefox
-npm test                # unit + DOM tests (Vitest), every workspace
-npm run test:coverage   # with thresholds (lines/functions/statements 90%, branches 85%)
-npm run test:e2e        # builds dist/e2e and runs Playwright in real Chromium
-npm run lint:firefox    # web-ext lint (AMO validation)
-npm run lint            # Biome: lint + format check (npm run lint:fix to apply)
-npm run check           # everything above — run before every commit
-npm run store:screenshots  # store images (en + ar) rendered on Linux via Docker
-npm run playground      # local test page (http://localhost:4321) for docs/testing/manual-checklist.md
-npm run package:chrome  # zip for Chrome Web Store / Edge Add-ons
-npm run package:firefox # zip for addons.mozilla.org
-npm run icons           # regenerate icons (Python + Pillow, macOS fonts)
+pnpm run dev             # Chromium dev build with HMR → load apps/extension/dist/chrome unpacked
+pnpm run dev:firefox     # Firefox dev build → about:debugging → Load Temporary Add-on → dist/firefox/manifest.json
+pnpm run build           # typecheck + dist/chrome + dist/firefox
+pnpm test                # unit + DOM tests (Vitest), every workspace
+pnpm run test:coverage   # with thresholds (lines/functions/statements 90%, branches 85%)
+pnpm run test:e2e        # builds dist/e2e and runs Playwright in real Chromium
+pnpm run lint:firefox    # web-ext lint (AMO validation)
+pnpm run lint            # Biome: lint + format check (pnpm run lint:fix to apply)
+pnpm run check           # everything above — run before every commit (Turborepo skips tasks whose inputs did not change; add --force to rerun all)
+pnpm run store:screenshots  # store images (en + ar) rendered on Linux via Docker
+pnpm run playground      # local test page (http://localhost:4321) for docs/testing/manual-checklist.md
+pnpm run package:chrome  # zip for Chrome Web Store / Edge Add-ons
+pnpm run package:firefox # zip for addons.mozilla.org
+pnpm run icons           # regenerate icons (Python + Pillow, macOS fonts)
 python3 packages/core/scripts/generate-layout.py <macOS id> <layout id>   # key data from a fixture
-npm run <script> -w @layout-fixer/core    # run a script in one workspace (typecheck, test, …)
-npm run desktop:dev     # desktop app with hot reload (needs Rust: rustup.rs)
-npm run desktop:build   # desktop installers in apps/desktop/src-tauri/target/release/bundle
-npm run check:desktop   # desktop typecheck, tests + coverage, web build (Rust: cargo fmt/clippy/test in src-tauri)
-npm run landing:dev     # website at http://localhost:3000
-npm run check:landing   # website lint (ESLint), typecheck, tests, build, Playwright
+pnpm --filter @layout-fixer/core run <script>    # run a script in one workspace (typecheck, test, …)
+pnpm run desktop:dev     # desktop app with hot reload (needs Rust: rustup.rs)
+pnpm run desktop:build   # desktop installers in apps/desktop/src-tauri/target/release/bundle
+pnpm run check:desktop   # desktop typecheck, tests + coverage, web build (Rust: cargo fmt/clippy/test in src-tauri)
+pnpm run landing:dev     # website at http://localhost:3000
+pnpm run check:landing   # website lint (ESLint), typecheck, tests, build, Playwright
 ```
 
 **Desktop app:** the fix flow lives in `apps/desktop/src/fix/` (TypeScript: capture → `convert()` → paste, unit-tested
@@ -243,7 +243,7 @@ type-checked: put the platform's dependencies in a scratch crate that includes `
 
 **Local macOS signing:** macOS ties the Accessibility permission to the code signature, and ad-hoc builds change it
 on every build. Sign local builds with a self-signed "Layout Fixer Dev" certificate in the login keychain so the
-permission survives rebuilds: `APPLE_SIGNING_IDENTITY="Layout Fixer Dev" CI=true npm run desktop:build`
+permission survives rebuilds: `APPLE_SIGNING_IDENTITY="Layout Fixer Dev" CI=true pnpm run desktop:build`
 (`CI=true` skips the Finder step of the `.dmg`, which needs GUI automation rights). CI builds stay ad-hoc; release builds are signed with the self-signed "Layout Fixer"
 certificate from GitHub secrets. Releasing: [docs/desktop-release.md](docs/desktop-release.md) (tag `desktop-vX.Y.Z`).
 
@@ -258,7 +258,7 @@ certificate from GitHub secrets. Releasing: [docs/desktop-release.md](docs/deskt
 - **E2E** (`e2e/`): real Chromium with the built extension — popup flows, input/textarea/
   contenteditable/iframe/read-only replacement, undo, framework input events, clipboard.
   The Arabic-UI e2e test only runs on Linux/Windows (Chromium on macOS ignores `--lang`).
-- **Firefox:** `npm run lint:firefox` must report 0 errors. The two `UNSAFE_VAR_ASSIGNMENT`
+- **Firefox:** `pnpm run lint:firefox` must report 0 errors. The two `UNSAFE_VAR_ASSIGNMENT`
   warnings come from React DOM internals and are expected.
 - Every bug fix gets a regression test at the lowest level that reproduces it.
 
@@ -297,19 +297,19 @@ manifest tests and `web-ext lint` stay in CI so it keeps working.
 Release process (every change reaches `main` through a pull request; the ruleset requires CI):
 1. Bump `version` in `apps/extension/package.json` and add a `## [x.y.z]` section to `CHANGELOG.md` in a PR.
 2. After it merges, tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. `.github/workflows/release.yml` checks the tag matches `apps/extension/package.json`, runs `npm run check`, and
+3. `.github/workflows/release.yml` checks the tag matches `apps/extension/package.json`, runs `pnpm run check`, and
    publishes a GitHub Release with the Chrome zip and the changelog section as notes.
 4. Its `chrome-web-store` job uploads that zip through the Chrome Web Store API and submits it for review after
    you approve the run (`.github/workflows/publish-chrome.yml`; setup in
    [docs/chrome-web-store-api.md](docs/chrome-web-store-api.md)). Until the API is set up the job is skipped: upload
    the zip in the dashboard. Texts, permission justifications and the asset table are in `docs/store/listing.md`;
-   images come from `npm run store:screenshots`. Chrome blocks extensions (Claude in Chrome too) from scripting the
+   images come from `pnpm run store:screenshots`. Chrome blocks extensions (Claude in Chrome too) from scripting the
    Web Store dashboard, so browser automation can't do the upload.
 
 **Website:** merging to `main` anything under `apps/landing/`, `packages/core/` or `packages/ui/` runs
-`.github/workflows/deploy-landing.yml`: `npm run check:landing`, then `apps/landing/deploy/deploy.sh` over SSH to the
+`.github/workflows/deploy-landing.yml`: `pnpm run check:landing`, then `apps/landing/deploy/deploy.sh` over SSH to the
 Contabo server (secrets in the `landing-production` environment, main only). Manual run: Actions → Deploy website.
-The promo video in `apps/landing/public/video/` is rendered from `apps/promo-video` (`npm run render` there).
+The promo video in `apps/landing/public/video/` is rendered from `apps/promo-video` (`npm run render` there; it keeps its own npm lockfile).
 
 Checklist:
 - [x] License MIT; repository github.com/BugsBountyHunter/layout-fixer; privacy policy = `PRIVACY.md`

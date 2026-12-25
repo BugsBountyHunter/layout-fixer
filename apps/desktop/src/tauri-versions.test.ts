@@ -3,14 +3,11 @@ import { describe, expect, it } from 'vitest'
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const npmDependencies: Record<string, string> = JSON.parse(read('../package.json')).dependencies
-const npmLock = JSON.parse(read('../../../package-lock.json')).packages
 const cargoLock = read('../src-tauri/Cargo.lock')
 
 const minor = (version: string) => version.split('.').slice(0, 2).join('.')
 
-// The npm package a workspace resolves to: its own nested copy first, then the hoisted one.
-const npmVersion = (name: string): string | undefined =>
-  (npmLock[`apps/desktop/node_modules/${name}`] ?? npmLock[`node_modules/${name}`])?.version
+const npmVersion = (name: string): string => JSON.parse(read(`../node_modules/${name}/package.json`)).version
 
 // `\r?` because Windows checkouts have CRLF line endings.
 const crateVersions = (name: string): string[] =>
@@ -39,8 +36,7 @@ describe('Tauri npm packages and Rust crates', () => {
     const crate = crateFor(npmName)
     const npm = npmVersion(npmName)
     const rust = crateVersions(crate)
-    expect(npm, `${npmName} is missing from package-lock.json`).toBeDefined()
     expect(rust, `${crate} is missing from Cargo.lock`).toHaveLength(1)
-    expect(`${crate} ${minor(rust[0])}`).toBe(`${crate} ${minor(npm as string)}`)
+    expect(`${crate} ${minor(rust[0])}`).toBe(`${crate} ${minor(npm)}`)
   })
 })

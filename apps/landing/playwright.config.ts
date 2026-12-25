@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
-    command: `npx serve out --listen ${PORT} --no-clipboard`,
+    command: `pnpm exec serve out --listen ${PORT} --no-clipboard`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
   },

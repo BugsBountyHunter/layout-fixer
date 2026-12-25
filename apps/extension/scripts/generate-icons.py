@@ -1,4 +1,4 @@
-"""Render the toolbar/store icons. Run: npm run icons (requires Pillow with FreeType)."""
+"""Render the toolbar/store icons. Run: pnpm run icons (requires Pillow with FreeType)."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -13,11 +13,7 @@ STORE_ICON = REPO_ROOT / "docs" / "store" / "store-icon-128.png"
 STORE_ARTWORK = 96
 # The logo glyph uses Plex (OFL allows it in artwork); SF Arabic's license does not.
 FONT_FILE = Path("@fontsource", "ibm-plex-sans-arabic", "files", "ibm-plex-sans-arabic-arabic-600-normal.woff")
-# npm workspaces hoist dependencies to the repository root; an app-level copy wins if one exists.
-FONT = next(
-    (path for path in (ROOT / "node_modules" / FONT_FILE, REPO_ROOT / "node_modules" / FONT_FILE) if path.exists()),
-    REPO_ROOT / "node_modules" / FONT_FILE,
-)
+FONT = ROOT / "node_modules" / FONT_FILE
 TILE = (0, 113, 227)  # --lf-accent in src/ui/tokens.css
 
 

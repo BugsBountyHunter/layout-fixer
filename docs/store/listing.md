@@ -77,13 +77,13 @@ Collects no user data. Does not sell or transfer data. Does not use data for pur
 
 ## Assets
 
-Generated from the real extension with `npm run store:screenshots` (Docker, Linux — so shortcut
+Generated from the real extension with `pnpm run store:screenshots` (Docker, Linux — so shortcut
 labels match Windows, where most Chrome users are). Upload the `en` set to the default listing and
 the `ar` set to the Arabic localized listing.
 
 | Asset | Size | Files |
 |-------|------|-------|
-| Store icon | 128×128 (96×96 artwork + 16px padding) | `docs/store/store-icon-128.png` (`npm run icons`) |
+| Store icon | 128×128 (96×96 artwork + 16px padding) | `docs/store/store-icon-128.png` (`pnpm run icons`) |
 | Screenshots (5) | 1280×800 | `docs/store/screenshots/{en,ar}/01…05-*.png` |
 | Small promo tile | 440×280 | `docs/store/screenshots/{en,ar}/promo-tile-440x280.png` |
 | Marquee promo tile | 1400×560 | `docs/store/screenshots/{en,ar}/marquee-1400x560.png` |

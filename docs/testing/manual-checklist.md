@@ -6,8 +6,8 @@ browser and OS. Tick each box per browser.
 ## Setup
 
 ```bash
-npm run build          # dist/chrome and dist/firefox
-npm run playground     # test page at http://localhost:4321
+pnpm run build          # dist/chrome and dist/firefox
+pnpm run playground     # test page at http://localhost:4321
 ```
 
 | Browser | Load the extension |

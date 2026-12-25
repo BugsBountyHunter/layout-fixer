@@ -139,20 +139,20 @@ other. Layouts are generated from real OS keyboard data (Windows 101, macOS "Ara
 Requires Node.js 20+ (see [`.nvmrc`](.nvmrc)).
 
 ```bash
-npm install
-npm run dev            # Chromium dev build → load apps/extension/dist/chrome as an unpacked extension
-npm run dev:firefox    # Firefox → about:debugging → Load Temporary Add-on → apps/extension/dist/firefox/manifest.json
-npm run lint           # Biome lint + format check (lint:fix applies fixes)
-npm run check          # lint, typecheck, builds, unit tests + coverage, Firefox lint, end-to-end tests
+pnpm install
+pnpm run dev            # Chromium dev build → load apps/extension/dist/chrome as an unpacked extension
+pnpm run dev:firefox    # Firefox → about:debugging → Load Temporary Add-on → apps/extension/dist/firefox/manifest.json
+pnpm run lint           # Biome lint + format check (lint:fix applies fixes)
+pnpm run check          # lint, typecheck, builds, unit tests + coverage, Firefox lint, end-to-end tests
 ```
 
-- Manual testing: `npm run playground` opens a test page; follow [docs/testing/manual-checklist.md](docs/testing/manual-checklist.md).
-- The first end-to-end run needs the Playwright browser: `npx playwright install chromium`.
-- Store images: `npm run store:screenshots` (needs Docker). The README uses them too; `docs/images/hero.png` is a crop of `02-shortcut.png`.
+- Manual testing: `pnpm run playground` opens a test page; follow [docs/testing/manual-checklist.md](docs/testing/manual-checklist.md).
+- The first end-to-end run needs the Playwright browser: `pnpm --filter @layout-fixer/extension exec playwright install chromium`.
+- Store images: `pnpm run store:screenshots` (needs Docker). The README uses them too; `docs/images/hero.png` is a crop of `02-shortcut.png`.
 
 ### Project structure
 
-An npm workspaces monorepo:
+A pnpm workspaces monorepo:
 
 ```text
 packages/core/        # @layout-fixer/core: converter and keyboard layouts (pure TypeScript, no DOM)
@@ -172,7 +172,7 @@ apps/extension/       # the browser extension
 
 Run scripts from the repository root; they forward to the right workspace. The desktop app also needs
 [Rust](https://rustup.rs) (and on Linux the [Tauri system libraries](https://tauri.app/start/prerequisites/)):
-`npm run desktop:dev`.
+`pnpm run desktop:dev`.
 
 ## Release
 

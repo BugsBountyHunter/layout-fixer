@@ -1,7 +1,7 @@
 /**
  * Generates src/detect/model.ts and the held-out accuracy fixtures from FrequencyWords
  * (https://github.com/hermitdave/FrequencyWords, OpenSubtitles 2018, CC BY-SA 4.0).
- * Run from the repository root: npm run model -w @layout-fixer/core
+ * Run from the repository root: pnpm --filter @layout-fixer/core run model
  */
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

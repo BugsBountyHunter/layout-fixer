@@ -16,8 +16,8 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@layout-fixer/core": "*",
-    "@layout-fixer/ui": "*",
+    "@layout-fixer/core": "workspace:*",
+    "@layout-fixer/ui": "workspace:*",
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-autostart": "^2.7.0",
     "@tauri-apps/plugin-opener": "^2.7.3",

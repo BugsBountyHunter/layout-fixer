@@ -10,6 +10,9 @@ updates:
       # not a function", #63). Drop this once eslint-config-next supports ESLint 10.
       - dependency-name: eslint
         update-types: ['version-update:semver-major']
+      # The website stays on TypeScript 6: typescript-eslint needs its JS API, which TypeScript 7 doesn't have.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       # vitest and its coverage plugin must share a major version, so they update together — majors included.
       vitest:

@@ -1,6 +1,6 @@
 # Desktop app — manual checklist
 
-Run on each OS before a desktop release. Build with `npm run desktop:build`; on macOS sign local builds
+Run on each OS before a desktop release. Build with `pnpm run desktop:build`; on macOS sign local builds
 (see "Local macOS signing" in CLAUDE.md) so the Accessibility permission survives rebuilds.
 
 Legend: ✅ checked on macOS 27 (Apple silicon, built-in 2× display + external 1× display) on 2026-09-26.

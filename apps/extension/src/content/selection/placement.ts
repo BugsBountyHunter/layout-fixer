@@ -1,4 +1,4 @@
-interface Box {
+export interface Box {
   readonly left: number
   readonly top: number
   readonly right: number
@@ -32,4 +32,13 @@ export function placeButton(
     left: clamp(left, MARGIN, viewport.width - size - MARGIN),
     top: clamp(top, MARGIN, viewport.height - size - MARGIN),
   }
+}
+
+/** Hint position under the text being typed; above it, or at the bottom of the window, when there's no room. */
+export function placeHint(anchor: Box, viewport: Viewport, size: Viewport): { left: number; top: number } {
+  const lowest = viewport.height - size.height - MARGIN
+  const below = anchor.bottom + GAP_Y
+  const above = anchor.top - GAP_Y - size.height
+  const top = below > lowest && above >= MARGIN ? above : below
+  return { left: clamp(anchor.left, MARGIN, viewport.width - size.width - MARGIN), top: clamp(top, MARGIN, lowest) }
 }

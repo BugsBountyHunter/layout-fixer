@@ -153,7 +153,7 @@
     "message": "Privacy"
   },
   "privacyBody": {
-    "message": "Layout Fixer works entirely on your device. It reads text only when you ask it to — with the shortcut, the menu, or the selection button — and never collects, stores or sends it."
+    "message": "Layout Fixer works entirely on your device. It reads text only when you ask it to — with the shortcut, the menu, or the selection button — or, if you turn on the typing hint, as you type. It never collects, stores or sends it."
   },
   "selectionSectionTitle": {
     "message": "Selection button"
@@ -166,6 +166,21 @@
   },
   "selectionPermissionDenied": {
     "message": "Access wasn’t allowed, so the button stays off."
+  },
+  "typingHintSectionTitle": {
+    "message": "Typing hint"
+  },
+  "typingHintSectionLabel": {
+    "message": "Offer a fix while I type"
+  },
+  "typingHintSectionHint": {
+    "message": "When you pause after two or more words typed on the wrong keyboard, the corrected text appears next to them. Click it to use it, or press Esc to dismiss it — nothing changes by itself. Your browser will ask to allow access to websites. Words before the cursor are checked on your device, never in password fields, and never leave it."
+  },
+  "typingHintPermissionDenied": {
+    "message": "Access wasn’t allowed, so the typing hint stays off."
+  },
+  "dismiss": {
+    "message": "Dismiss"
   },
   "selectionPromo": {
     "message": "Show a button when you select text"

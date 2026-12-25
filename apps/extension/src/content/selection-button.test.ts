@@ -3,13 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FixResult } from './replace'
 import { SELECTION_UI_HOST_ID } from './selection/selection-ui'
 
-const { fixActiveElement, loadSettings, watchSettings, sendMessage } = vi.hoisted(() => ({
+const { fixActiveElement, loadSettings, watchSettings, sendMessage, startTypingHint } = vi.hoisted(() => ({
   fixActiveElement: vi.fn<(options?: object) => Promise<FixResult>>(),
   loadSettings: vi.fn(),
   watchSettings: vi.fn(),
   sendMessage: vi.fn(),
+  startTypingHint: vi.fn(),
 }))
 
+vi.mock('./typing-hint', () => ({ startTypingHint }))
 vi.mock('./replace', () => ({ fixActiveElement }))
 vi.mock('../platform/settings', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../platform/settings')>()),
@@ -239,5 +241,6 @@ describe('onExecute', () => {
     onExecute()
     await vi.runAllTimersAsync()
     expect(loadSettings).toHaveBeenCalledOnce()
+    expect(startTypingHint).toHaveBeenCalledOnce()
   })
 })

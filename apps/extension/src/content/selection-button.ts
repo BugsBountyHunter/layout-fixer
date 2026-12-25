@@ -3,6 +3,7 @@ import { t, uiDirection } from '../platform/i18n'
 import { loadSettings, resolveLayout, type Settings, watchSettings } from '../platform/settings'
 import { isMacPlatform } from '../platform/shortcut'
 import { OPEN_OPTIONS_MESSAGE } from '../shared/constants'
+import { type Listener, listen } from './listen'
 import { notify } from './notify'
 import { fixActiveElement } from './replace'
 import { menuOptions } from './selection/menu-options'
@@ -10,6 +11,7 @@ import { placeButton } from './selection/placement'
 import { readSelection, type SelectionInfo } from './selection/read-selection'
 import { BUTTON_SIZE, createSelectionUi, type SelectionUi } from './selection/selection-ui'
 import { requestLayoutSwitch } from './switch-layout'
+import { startTypingHint } from './typing-hint'
 
 const UPDATE_DELAY_MS = 200
 const STARTED = Symbol.for('layout-fixer.selection-button')
@@ -23,8 +25,6 @@ interface State {
   /** A selection the user already fixed or dismissed; the button stays away until it changes. */
   dismissedText: string | null
 }
-
-type Listener = readonly [EventTarget, string, EventListener, AddEventListenerOptions]
 
 /** Selection rect first; inputs have none, so use where the pointer was released, then the element. */
 function anchorBox({ rect, anchor }: SelectionInfo, lastPointer: State['lastPointer']) {
@@ -84,13 +84,6 @@ function pageListeners(state: State, ui: SelectionUi, schedule: () => void): Lis
   ]
 }
 
-function listen(listeners: readonly Listener[]): () => void {
-  for (const [target, type, listener, options] of listeners) target.addEventListener(type, listener, options)
-  return () => {
-    for (const [target, type, listener, options] of listeners) target.removeEventListener(type, listener, options)
-  }
-}
-
 export async function startSelectionButton(): Promise<() => void> {
   const state: State = {
     settings: await loadSettings(),
@@ -145,4 +138,5 @@ export function onExecute(): void {
   if (scope[STARTED]) return
   scope[STARTED] = true
   void startSelectionButton()
+  void startTypingHint()
 }

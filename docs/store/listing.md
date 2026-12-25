@@ -24,6 +24,7 @@ Layout Fixer fixes it in one keystroke — no deleting, no retyping.
 • Text you can't edit (like a message you received)? The fixed text is copied and shown
 • Paste-and-fix box in the toolbar popup
 • Optional selection button: select text, click the icon, pick the language — with a live preview
+• Optional typing hint: pause while typing on the wrong keyboard and click the corrected text
 
 **Your keyboard, your way**
 • Supports the PC Arabic layout (Windows, Linux, ChromeOS, macOS "Arabic – PC") and the macOS
@@ -46,6 +47,7 @@ Everything happens on your device. No data collection, no tracking, no network r
 • نص لا يمكن تعديله (مثل رسالة وصلتك)؟ يُنسخ النص المصحح ويُعرض لك
 • مربع لصق وتصحيح في نافذة الإضافة
 • زر تحديد اختياري: حدد النص، انقر الأيقونة، واختر اللغة — مع معاينة فورية
+• اقتراح اختياري أثناء الكتابة: توقف لحظة بعد الكتابة بلغة كيبورد خاطئة، ثم انقر النص المصحح
 
 **يناسب لوحة مفاتيحك**
 • يدعم تخطيط PC العربي (Windows وLinux وChromeOS وmacOS «العربية – PC») وتخطيط «العربية» في macOS —
@@ -65,8 +67,8 @@ Convert text typed with the wrong keyboard layout between Arabic and English.
 - **activeTab:** Reads and replaces the text the user selected, only on the tab where they pressed the shortcut or used the context menu.
 - **scripting:** Injects the conversion script into that tab at the moment the user asks for it; no script runs otherwise.
 - **contextMenus:** Adds the "Fix keyboard layout" item to the right-click menu.
-- **storage:** Saves the user's settings (languages, Arabic keyboard layout, on-page messages, selection button, keyboard layout switching).
-- **Host permissions (optional, `<all_urls>`):** Requested only when the user turns on the optional selection button in Settings, so the button can appear next to text the user selects on any site. Nothing is requested at install; turning the feature off removes the access.
+- **storage:** Saves the user's settings (languages, Arabic keyboard layout, on-page messages, selection button, typing hint, keyboard layout switching).
+- **Host permissions (optional, `<all_urls>`):** Requested only when the user turns on the optional selection button or typing hint in Settings, so the button can appear next to text the user selects, and a suggested fix next to words the user types, on any site. Text is checked on the device and never stored or sent. Nothing is requested at install; turning both features off removes the access.
 - **nativeMessaging (optional):** Requested only when the user turns on "Switch keyboard layout after fixing" in Settings. After the user fixes text, the extension asks the user's own installed Layout Fixer for desktop app to switch the operating system's keyboard layout to the language of the fixed text. Only the language code (`ar`/`en`) and the Arabic layout setting are sent, never the text, and nothing leaves the device. Nothing is requested at install; turning the feature off removes the permission.
 - **Remote code:** No. All code is bundled in the package.
 

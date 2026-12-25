@@ -1,6 +1,6 @@
 # Layout Fixer — Privacy Policy
 
-_Last updated: 27 September 2026_
+_Last updated: 25 December 2026_
 
 Layout Fixer converts text typed with the wrong keyboard layout (Arabic ⇄ English). It comes as a browser
 extension and as a desktop app for macOS, Windows and Linux; this policy covers both.
@@ -14,13 +14,19 @@ extension and as a desktop app for macOS, Windows and Linux; this policy covers 
   When you turn it on, your browser asks you to allow access to websites so the button can appear
   next to text you select. The extension only looks at text you have selected, to show the button
   and its preview, and never sends it anywhere. Turning the feature off gives the access back.
+- **Words you are typing, if you turn on the typing hint.** This optional feature is off by default and
+  uses the same access to websites. When you pause while typing in a text box or editor, the extension
+  checks the text before the cursor on your device to see whether it was typed on the wrong keyboard. It keeps
+  that text in memory only while it is needed for the hint, never stores or sends it, and skips password fields
+  and fields a website marks as one-time codes or card details. The access is given back once both this and the
+  selection button are off.
 - **Switching the keyboard layout, if you turn it on.** This optional feature is off by default and
   needs Layout Fixer for desktop. When you turn it on, your browser asks you to let the extension
   talk to the desktop app. After a fix, the extension sends the desktop app only the language to
   switch to (`ar` or `en`) and your Arabic layout setting — never the text. Both stay on your
   device. Turning the feature off gives the permission back.
 - **Your settings.** Your languages, Arabic keyboard layout, and whether on-page messages, the
-  selection button and keyboard layout switching are on.
+  selection button, the typing hint and keyboard layout switching are on.
   They are saved with your browser's extension storage and, if you use browser sync, synced by your
   browser between your own devices.
 
@@ -29,8 +35,8 @@ extension and as a desktop app for macOS, Windows and Linux; this policy covers 
 - It does not collect, store, log, or transmit any text you type or fix.
 - It does not use analytics, tracking, cookies, or advertising.
 - It makes no network requests.
-- It does not read page content in the background; without the optional selection button it runs
-  only when you ask it to.
+- It does not read page content in the background; without the optional selection button and typing hint
+  it runs only when you ask it to.
 - It does not sell or share any data, because it has none.
 
 ## Permissions
@@ -41,7 +47,7 @@ extension and as a desktop app for macOS, Windows and Linux; this policy covers 
 | `scripting` | Run the fixing code on that tab at that moment. |
 | `contextMenus` | Add "Fix keyboard layout" to the right-click menu. |
 | `storage` | Remember your settings. |
-| Access to websites (optional) | Only if you turn on the selection button: show the button next to text you select. |
+| Access to websites (optional) | Only if you turn on the selection button or the typing hint: show the button next to text you select, or a fix next to words you type. |
 | `nativeMessaging` (optional) | Only if you turn on keyboard layout switching: ask Layout Fixer for desktop, on your device, to switch the keyboard layout. |
 
 ## The desktop app

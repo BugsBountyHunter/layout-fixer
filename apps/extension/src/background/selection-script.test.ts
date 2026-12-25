@@ -23,8 +23,9 @@ function fakeApi({ granted = true, registered = false, current = true } = {}) {
   return { api: api as unknown as SelectionScriptApi, raw: api }
 }
 
-const on = vi.fn(async () => ({ selectionButton: true }))
-const off = vi.fn(async () => ({ selectionButton: false }))
+const on = vi.fn(async () => ({ selectionButton: true, typingHint: false }))
+const hintOnly = vi.fn(async () => ({ selectionButton: false, typingHint: true }))
+const off = vi.fn(async () => ({ selectionButton: false, typingHint: false }))
 
 describe('selection script sync', () => {
   it('registers the script on all sites when the setting is on and access is granted', async () => {
@@ -81,7 +82,13 @@ describe('selection script sync', () => {
     expect(raw.scripting.updateContentScripts).not.toHaveBeenCalled()
   })
 
-  it('unregisters when the setting is off', async () => {
+  it('registers the script when only the typing hint is on', async () => {
+    const { api, raw } = fakeApi()
+    await createSelectionScriptSync(api, SCRIPT, hintOnly).sync()
+    expect(raw.scripting.registerContentScripts).toHaveBeenCalledOnce()
+  })
+
+  it('unregisters when both settings are off', async () => {
     const { api, raw } = fakeApi({ registered: true })
     await createSelectionScriptSync(api, SCRIPT, off).sync()
     expect(raw.scripting.unregisterContentScripts).toHaveBeenCalledWith({ ids: [SELECTION_SCRIPT_ID] })

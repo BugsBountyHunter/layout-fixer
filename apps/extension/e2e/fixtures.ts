@@ -23,6 +23,12 @@ interface Fixtures {
   setSettings: (settings: Record<string, unknown>) => Promise<void>
   /** Turns the selection button on and waits until the background has registered its script. */
   enableSelectionButton: () => Promise<void>
+  /** The same for the typing hint. */
+  enableTypingHint: () => Promise<void>
+}
+
+export function registeredScripts(serviceWorker: Worker): Promise<number> {
+  return serviceWorker.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).length)
 }
 
 export const test = base.extend<Fixtures>({
@@ -33,9 +39,14 @@ export const test = base.extend<Fixtures>({
   enableSelectionButton: async ({ serviceWorker, setSettings }, use) => {
     await use(async () => {
       await setSettings({ arabicLayout: 'ar-pc', showToasts: true, selectionButton: true })
-      await expect
-        .poll(() => serviceWorker.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).length))
-        .toBe(1)
+      await expect.poll(() => registeredScripts(serviceWorker)).toBe(1)
+    })
+  },
+
+  enableTypingHint: async ({ serviceWorker, setSettings }, use) => {
+    await use(async () => {
+      await setSettings({ arabicLayout: 'ar-pc', showToasts: true, typingHint: true })
+      await expect.poll(() => registeredScripts(serviceWorker)).toBe(1)
     })
   },
 

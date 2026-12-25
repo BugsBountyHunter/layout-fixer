@@ -24,7 +24,7 @@ export interface SelectionUi {
   readonly owns: (node: EventTarget | null) => boolean
 }
 
-function element<K extends keyof HTMLElementTagNameMap>(
+export function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className: string,
   text?: string,
@@ -35,7 +35,7 @@ function element<K extends keyof HTMLElementTagNameMap>(
   return el
 }
 
-function svg(markup: string): Node {
+export function svg(markup: string): Node {
   return document.importNode(new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement, true)
 }
 
@@ -44,7 +44,7 @@ function svg(markup: string): Node {
  * selection it is about to fix, and Tab must keep moving through the page. Keyboard users
  * fix text with the shortcut instead.
  */
-function pointerButton(className: string, onClick: () => void): HTMLButtonElement {
+export function pointerButton(className: string, onClick: () => void): HTMLButtonElement {
   const button = element('button', className)
   button.type = 'button'
   button.tabIndex = -1

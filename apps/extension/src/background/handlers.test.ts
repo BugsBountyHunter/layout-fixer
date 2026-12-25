@@ -127,12 +127,12 @@ describe('registerBackground', () => {
     expect(d.selectionSync.sync).toHaveBeenCalledTimes(5)
   })
 
-  it('turns the setting off when the user revokes site access in the browser', async () => {
+  it('turns off everything that needs site access when the user revokes it in the browser', async () => {
     const { api, onRemoved } = fakeApi()
     const d = deps()
     registerBackground(api, SCRIPT, d)
     await onRemoved.fire({ origins: ['<all_urls>'] })
-    expect(d.saveSettings).toHaveBeenCalledWith({ selectionButton: false })
+    expect(d.saveSettings).toHaveBeenCalledWith({ selectionButton: false, typingHint: false })
   })
 
   it('opens the settings page when a content script asks', async () => {

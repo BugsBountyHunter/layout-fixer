@@ -40,8 +40,9 @@ simple, reliable in-browser option for Arabic.
 | F11 | Selection button (like a translator icon): select text → button → pick a language with preview. **Opt-in** setting, off by default; asks for optional site access when turned on | ✅ |
 | F12 | Language pair setting (two different languages). v1 offers Arabic + English only | ✅ |
 | F13 | Switch the keyboard layout after an in-place fix, through Layout Fixer for desktop (native messaging). **Opt-in**, off by default; asks for the optional `nativeMessaging` permission | ✅ |
+| F14 | Typing hint: pause after ≥ 2 mistyped words → the corrected text appears next to them → click to apply. Never changes text by itself. **Opt-in**, off by default; shares F11's optional site access | ✅ |
 
-**Not in v1:** auto-detection while typing, Google Docs (canvas — toast fallback only),
+**Not in v1:** Google Docs (canvas — toast fallback only),
 extra languages/layouts, Safari.
 
 ---
@@ -133,10 +134,14 @@ extra languages/layouts, Safari.
   on the active tab. Takes the extension API and dependencies as parameters so it's unit-testable.
 - **Selection button:** `src/content/selection-button.ts` (started by `selection-button.entry.ts`) + `src/content/selection/`
   (read selection, menu options, placement, shadow-DOM UI). Registered on `<all_urls>` by
-  `src/background/selection-script.ts` only while the setting is on **and** optional site access is
+  `src/background/selection-script.ts` only while this setting or the typing hint is on **and** optional site access is
   granted; re-synced on install, startup, settings and permission changes, and injected into
-  already-open tabs. Revoking access in the browser turns the setting off. Its UI never takes focus
+  already-open tabs. Revoking access in the browser turns both settings off. Its UI never takes focus
   (mousedown/pointerdown `preventDefault`) so the page selection survives the click.
+- **Typing hint:** `src/content/typing-hint.ts`, in the same page script. After a pause in typing, `typed-tail.ts` reads the
+  mistyped words before the caret (≥ 2, never in password, one-time-code or card fields) and `typing-hint-ui.ts` shows
+  the fix. Applying it re-reads the text first, because `fixActiveElement()` converts the whole field when no
+  mistyped words are left. Undo and IME composition don't trigger it.
 - **Language pair:** `packages/core/src/languages.ts` lists pairable languages (v1: `ar`, `en`);
   `settings.languages` is always two different known codes.
 
@@ -280,7 +285,7 @@ certificate from GitHub secrets. Releasing: [docs/desktop-release.md](docs/deskt
 
 
 - **Done (2026-10-14):** fix only the mistyped words of mixed text (`packages/core/src/detect/`)
-- **Next:** offer a fix while typing (opt-in), reusing the word judge
+- **Done (2026-12-25):** offer a fix while typing (opt-in), reusing the word judge (`src/content/typing-hint.ts`)
 - **v1.3:** macOS "Arabic" layout, Persian, Urdu, Hebrew, Russian maps
 - **v2:** Safari (macOS/iOS) via Xcode Safari Web Extension converter
 

@@ -11,8 +11,8 @@ import { LanguagePairPicker } from './components/LanguagePairPicker'
 import { PageHeader } from './components/PageHeader'
 import { PrivacyNote } from './components/PrivacyNote'
 import { Section } from './components/Section'
-import { SelectionButtonSetting } from './components/SelectionButtonSetting'
 import { ShortcutSetting } from './components/ShortcutSetting'
+import { SiteAccessSetting } from './components/SiteAccessSetting'
 import { useSavedFlash } from './useSavedFlash'
 
 export function Options() {
@@ -38,9 +38,22 @@ export function Options() {
       )}
 
       <Section id="selection" title={t('selectionSectionTitle')} hint={t('selectionSectionHint')}>
-        <SelectionButtonSetting
+        <SiteAccessSetting
+          label={t('selectionSectionLabel')}
+          deniedMessage={t('selectionPermissionDenied')}
           enabled={settings.selectionButton}
+          accessShared={settings.typingHint}
           onChange={(selectionButton) => change({ selectionButton })}
+        />
+      </Section>
+
+      <Section id="typing-hint" title={t('typingHintSectionTitle')} hint={t('typingHintSectionHint')}>
+        <SiteAccessSetting
+          label={t('typingHintSectionLabel')}
+          deniedMessage={t('typingHintPermissionDenied')}
+          enabled={settings.typingHint}
+          accessShared={settings.selectionButton}
+          onChange={(typingHint) => change({ typingHint })}
         />
       </Section>
 

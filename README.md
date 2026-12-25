@@ -70,6 +70,7 @@ All versions: [desktop releases](https://github.com/BugsBountyHunter/layout-fixe
 - **Read-only text** (a message you received) is copied and shown instead
 - **Popup** with a paste-and-fix box and a direction switch
 - **Selection button** (optional, off by default): select text, click the icon, pick the language
+- **Typing hint** (optional, off by default): pause while typing on the wrong keyboard and click the corrected text
 - **Your keyboard** — PC or Mac Arabic layout, detected automatically
 - **Switch the keyboard layout** (optional, off by default): after a fix, your computer's keyboard switches to
   the language of the fixed text, through Layout Fixer for desktop
@@ -120,8 +121,8 @@ Firefox for Android has no keyboard shortcuts or context menus, so the popup is 
 ## Privacy
 
 Everything runs on your device. The extension makes no network requests, collects no data and has
-no analytics. It needs no site access at install; the optional selection button asks for it only
-when you turn it on. No extension files are exposed to websites, so pages can't detect it. The desktop
+no analytics. It needs no site access at install; the optional selection button and typing hint ask for it only
+when you turn them on. No extension files are exposed to websites, so pages can't detect it. The desktop
 app's only network request is its update check on GitHub, which you can turn off.
 Details: [PRIVACY.md](PRIVACY.md).
 

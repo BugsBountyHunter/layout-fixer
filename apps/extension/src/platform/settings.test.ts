@@ -63,6 +63,12 @@ describe('parseSettings', () => {
     expect(parseSettings({ selectionButton: 'true' }).selectionButton).toBe(false)
   })
 
+  it('keeps the typing hint off unless explicitly turned on', () => {
+    expect(DEFAULT_SETTINGS.typingHint).toBe(false)
+    expect(parseSettings({ typingHint: true }).typingHint).toBe(true)
+    expect(parseSettings({ typingHint: 'true' }).typingHint).toBe(false)
+  })
+
   it('keeps the keyboard layout switch off until the user turns it on', () => {
     expect(DEFAULT_SETTINGS.switchKeyboardLayout).toBe(false)
     expect(parseSettings({ switchKeyboardLayout: true }).switchKeyboardLayout).toBe(true)
@@ -115,6 +121,7 @@ describe('loadSettings / saveSettings', () => {
         arabicLayout: 'ar-mac',
         showToasts: true,
         selectionButton: true,
+        typingHint: true,
         switchKeyboardLayout: true,
         languages: ['en', 'ar'],
       },
@@ -123,6 +130,7 @@ describe('loadSettings / saveSettings', () => {
       arabicLayout: 'ar-mac',
       showToasts: false,
       selectionButton: true,
+      typingHint: true,
       switchKeyboardLayout: true,
       languages: ['en', 'ar'],
     }

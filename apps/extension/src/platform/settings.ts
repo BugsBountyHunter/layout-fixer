@@ -11,6 +11,8 @@ export interface Settings {
   readonly showToasts: boolean
   /** Button next to selected text. Needs optional site access, so it is off until the user opts in. */
   readonly selectionButton: boolean
+  /** Offers a fix while typing. Needs the same optional site access, so it is off until the user opts in. */
+  readonly typingHint: boolean
   /** After a fix, ask the desktop app to switch the OS keyboard layout. Needs the optional nativeMessaging permission. */
   readonly switchKeyboardLayout: boolean
 }
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = Object.freeze({
   arabicLayout: 'auto',
   showToasts: true,
   selectionButton: false,
+  typingHint: false,
   switchKeyboardLayout: false,
 })
 
@@ -42,6 +45,7 @@ export function parseSettings(raw: unknown): Settings {
     showToasts: typeof data.showToasts === 'boolean' ? data.showToasts : DEFAULT_SETTINGS.showToasts,
     selectionButton:
       typeof data.selectionButton === 'boolean' ? data.selectionButton : DEFAULT_SETTINGS.selectionButton,
+    typingHint: typeof data.typingHint === 'boolean' ? data.typingHint : DEFAULT_SETTINGS.typingHint,
     switchKeyboardLayout:
       typeof data.switchKeyboardLayout === 'boolean'
         ? data.switchKeyboardLayout

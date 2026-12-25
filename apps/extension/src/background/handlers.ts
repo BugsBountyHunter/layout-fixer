@@ -58,7 +58,7 @@ export function registerBackground(api: ExtensionApi, contentScript: string, dep
   watchSettings(() => void selectionSync.sync())
   api.permissions?.onAdded.addListener(() => selectionSync.sync())
   api.permissions?.onRemoved.addListener(async (removed) => {
-    if (removed.origins?.includes(ALL_SITES)) await saveSettings({ selectionButton: false })
+    if (removed.origins?.includes(ALL_SITES)) await saveSettings({ selectionButton: false, typingHint: false })
     if (removed.permissions?.includes('nativeMessaging')) await saveSettings({ switchKeyboardLayout: false })
     await selectionSync.sync()
   })

@@ -41,12 +41,12 @@ async function injectIntoOpenTabs(api: SelectionScriptApi, script: string): Prom
 
 async function reconcile(api: SelectionScriptApi, script: string, loadSettings: SettingsLoader): Promise<void> {
   try {
-    const [{ selectionButton }, granted, registered] = await Promise.all([
+    const [{ selectionButton, typingHint }, granted, registered] = await Promise.all([
       loadSettings(),
       api.permissions?.contains({ origins: [ALL_SITES] }) ?? false,
       api.scripting.getRegisteredContentScripts({ ids: [SELECTION_SCRIPT_ID] }),
     ])
-    const wanted = selectionButton && granted
+    const wanted = (selectionButton || typingHint) && granted
 
     if (wanted && registered.length === 0) {
       await api.scripting.registerContentScripts([{ ...REGISTRATION, js: [script] }])
@@ -62,11 +62,11 @@ async function reconcile(api: SelectionScriptApi, script: string, loadSettings: 
   }
 }
 
-type SettingsLoader = () => Promise<{ readonly selectionButton: boolean }>
+type SettingsLoader = () => Promise<{ readonly selectionButton: boolean; readonly typingHint: boolean }>
 
 /**
- * Keeps the always-on selection script registered exactly when the user has turned the button on
- * and granted optional access to all sites. Both can change from outside (settings on another
+ * Keeps the always-on page script registered exactly when the user has turned on the selection button or
+ * the typing hint and granted optional access to all sites. Both can change from outside (settings on another
  * device, access revoked in the browser's extension page), so callers re-sync on every change.
  * Syncs are queued so overlapping events can't register the script twice.
  */

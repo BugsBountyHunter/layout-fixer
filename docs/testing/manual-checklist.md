@@ -79,6 +79,19 @@ Follow the instructions on each numbered card.
 | Remove site access from the browser's extension page → the setting shows off | ☐ | ☐ | ☐ |
 | Settings → **Languages** shows Arabic and English; picking the same language twice swaps them | ☐ | ☐ | ☐ |
 
+## C3. Typing hint
+
+| Check | Chrome | Firefox | Edge |
+|-------|:-:|:-:|:-:|
+| Off by default: typing shows nothing | ☐ | ☐ | ☐ |
+| Settings → turn on **Offer a fix while I type** → allow access → switch stays on | ☐ | ☐ | ☐ |
+| Type `hgsghl ugd;l` in an input, a textarea and a rich editor, then pause → the fix appears near the text → click → fixed, cursor stays, undo works | ☐ | ☐ | ☐ |
+| Esc or × hides it, and it stays away while you add more words | ☐ | ☐ | ☐ |
+| Correct Arabic, correct English and a single odd word show nothing | ☐ | ☐ | ☐ |
+| Password field shows nothing | ☐ | ☐ | ☐ |
+| With the selection button also on, turning one off keeps the other working | ☐ | ☐ | ☐ |
+| Firefox for Android: appears after a pause with the on-screen keyboard, and tapping it keeps the keyboard open | — | ☐ | — |
+
 ## D. Real websites
 
 | Site | What to do | ☐ |

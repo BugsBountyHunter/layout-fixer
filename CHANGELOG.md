@@ -5,7 +5,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [1.4.0] - 2026-12-25
+## [1.4.0] - 2026-12-27
 
 ### Added
 - **Typing hint** (optional, off by default). Pause after two or more words typed on the wrong keyboard and the

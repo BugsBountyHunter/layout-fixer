@@ -58,15 +58,18 @@ button {
   font: inherit;
   font-weight: var(--lf-weight-semibold);
   cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-  background: var(--lf-fill-strong);
+  transition:
+    background-color var(--lf-duration-fast) var(--lf-ease),
+    color var(--lf-duration-fast) var(--lf-ease);
 }
 
 button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+button:hover:not(:disabled) {
+  background: var(--lf-fill-strong);
 }
 
 button.primary {
@@ -183,10 +186,4 @@ kbd {
 
 .switch:checked::after {
   inset-inline-start: calc(var(--lf-switch-width) - var(--lf-switch-height) + 2px);
-}
-
-button {
-  transition:
-    background-color var(--lf-duration-fast) var(--lf-ease),
-    color var(--lf-duration-fast) var(--lf-ease);
 }
